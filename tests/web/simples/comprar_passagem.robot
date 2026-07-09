@@ -9,14 +9,14 @@ ${browser}    Chrome
 ${timeout}    10000ms
 
 *** Test Cases ***
-Comprar Passagem Paris Buenos Aires
+Comprar Passagem 
     Dado que acesso o site Blazedemo
     Quando escolho a cidade de partida    Paris
     E escolho a cidade de destino    Buenos Aires
-    E clico no botao Encontre voos
-    Entao sou direcionado para a pagina dos voos
-    Quando clico no botao Escolha este voo   
-    Entao sou direcionado para a pagina de reserva 
+    E clico no botao buscar voos
+    Entao sou direcionado para a pagina de reserva
+    Quando escolho o voo   
+    Entao sou direcionado para a pagina de compra 
     Quando preencho o campo nome    Rafaela
     E preencho o campo endereco    Rua Ibirapuera, 123
     E preencho o campo cidade    Fortaleza
@@ -27,7 +27,7 @@ Comprar Passagem Paris Buenos Aires
     E preencho o campo mes    11
     E preencho o campo ano    2026
     E preencho o campo nome no cartao    Rafaela Pereira
-    E clico no botao Comprar voo
+    E clico no botao comprar voo
     Entao sou direcionado para a pagina de confirmacao da compra
 
 
@@ -46,16 +46,16 @@ E escolho a cidade de destino
     [Arguments]    ${destino}
     Select From List By Label    name=toPort    ${destino}
 
-E clico no botao Encontre voos
+E clico no botao buscar voos
     Click Button    css=.btn.btn-primary
 
-Entao sou direcionado para a pagina dos voos
+Entao sou direcionado para a pagina de reserva
     Wait Until Element Is Visible    css=.container h3    ${timeout}
 
-Quando clico no botao Escolha este voo
+Quando escolho o voo
     Click Button    css=input.btn.btn-small
 
-Entao sou direcionado para a pagina de reserva
+Entao sou direcionado para a pagina de compra
     Wait Until Element Is Visible    css=.container h2    ${timeout}
     Element Text Should Be
     ...    css=.container h2
@@ -101,7 +101,7 @@ E preencho o campo nome no cartao
     [Arguments]    ${name_on_card}
     Input Text     name=nameOnCard    ${name_on_card}
 
-E clico no botao Comprar voo
+E clico no botao comprar voo
     Click Button    css=input.btn.btn-primary
 
 Entao sou direcionado para a pagina de confirmacao da compra
