@@ -25,6 +25,7 @@ Comprar passagem
     Preencher nome no cartao    Rafaela Pereira
     Tirar Screenshot    4-Dados preenchidos
     Clicar no botao comprar voo
+    Tirar Screenshot    5-Confirmacao da compra
     Element Text Should Be    ${titulo_confirmacao}    Thank you for your purchase today!
 
 
