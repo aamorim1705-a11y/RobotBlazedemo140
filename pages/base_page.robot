@@ -29,6 +29,7 @@ Obter Data e Hora
     ${date} =    Get Current Date
     ${date} =    Convert Date    ${date}    result_format=%Y.%m.%d_%H.%M.%S
     Set Global Variable    ${date}
+    Log To Console    Data: ${date}
 
 Tirar Screenshot    
     [Arguments]    ${screenshot_name}

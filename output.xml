@@ -1,0 +1,1239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-07-10T14:46:50.392195" rpa="false" schemaversion="5">
+<suite id="s1" name="Po" source="D:\Andrea\iCloudDrive\Documents\Andrea\Formação em Teste de Software\Iterasys\RobotBlazedemo140\tests\web\po">
+<kw name="Obter Data e Hora" owner="base_page" type="SETUP">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-07-10T14:46:51.071950" level="INFO">${date} = 2026-07-10 14:46:51.072</msg>
+<var>${date}</var>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-07-10T14:46:51.071327" elapsed="0.000709"/>
+</kw>
+<kw name="Convert Date" owner="DateTime">
+<msg time="2026-07-10T14:46:51.085103" level="INFO">${date} = 2026.07.10_14.46.51</msg>
+<var>${date}</var>
+<arg>${date}</arg>
+<arg>result_format=%Y.%m.%d_%H.%M.%S</arg>
+<doc>Converts between supported `date formats`.</doc>
+<status status="PASS" start="2026-07-10T14:46:51.072377" elapsed="0.012873"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2026-07-10T14:46:51.086548" level="INFO">${date} = 2026.07.10_14.46.51</msg>
+<arg>${date}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2026-07-10T14:46:51.085699" elapsed="0.000975"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Data: ${date}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T14:46:51.086962" elapsed="0.001054"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:46:51.069640" elapsed="0.018835"/>
+</kw>
+<suite id="s1-s1" name="Ddt" source="D:\Andrea\iCloudDrive\Documents\Andrea\Formação em Teste de Software\Iterasys\RobotBlazedemo140\tests\web\po\comprar_passagem__ddt.robot">
+<test id="s1-s1-t1" name="TC001" line="6">
+<kw name="Abrir navegador" owner="base_page" type="SETUP">
+<kw name="Register Keyword To Run On Failure" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:51.111220" level="INFO">Tirar Screenshot will be run on failure.</msg>
+<arg>Tirar Screenshot</arg>
+<doc>Sets the keyword to execute, when a SeleniumLibrary keyword fails.</doc>
+<status status="PASS" start="2026-07-10T14:46:51.110851" elapsed="0.000543"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:51.112574" level="INFO">Opening browser 'Chrome' to base url 'https://www.blazedemo.com/'.</msg>
+<arg>url=${url}</arg>
+<arg>browser=${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-10T14:46:51.111813" elapsed="1.968784"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.081210" elapsed="0.383420"/>
+</kw>
+<kw name="Set Browser Implicit Wait" owner="SeleniumLibrary">
+<arg>10000ms</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.465016" elapsed="0.002549"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.brand</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.468278" elapsed="0.045689"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:46:51.110055" elapsed="2.404266"/>
+</kw>
+<kw name="Preencher dados">
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:53.625078" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC001/1-Home.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC001/1-Home.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-07-10T14:46:53.625320" level="INFO">C:\Users\Andrea\AppData\Local\Programs\Python\Python314\Lib\site-packages\selenium\webdriver\remote\webdriver.py:896: UserWarning: name used for saved screenshot does not match file type. It should end with a `.png` extension
+  return self.get_screenshot_as_file(filename)</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.517338" elapsed="0.108408"/>
+</kw>
+<arg>1-Home</arg>
+<status status="PASS" start="2026-07-10T14:46:53.516617" elapsed="0.109460"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:53.627260" level="INFO">Verifying element 'css=.container h1' contains exact text 'Welcome to the Simple Travel Agency!'.</msg>
+<arg>${titulo_home}</arg>
+<arg>Welcome to the Simple Travel Agency!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.626468" elapsed="0.052329"/>
+</kw>
+<kw name="Selecionar cidade de partida" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:53.681192" level="INFO">Selecting options from selection list 'name=fromPort' by label Paris.</msg>
+<arg>${select_cidade_partida}</arg>
+<arg>${cidade_partida}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.680291" elapsed="0.152256"/>
+</kw>
+<arg>Paris</arg>
+<status status="PASS" start="2026-07-10T14:46:53.679387" elapsed="0.153425"/>
+</kw>
+<kw name="Selecionar cidade de destino" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:53.834936" level="INFO">Selecting options from selection list 'name=toPort' by label Buenos Aires.</msg>
+<arg>${select_cidade_destino}</arg>
+<arg>${cidade_destino}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.834054" elapsed="0.097129"/>
+</kw>
+<arg>Buenos Aires</arg>
+<status status="PASS" start="2026-07-10T14:46:53.833238" elapsed="0.098161"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:54.001841" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC001/2-Cidades%20Selecionadas.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC001/2-Cidades%20Selecionadas.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:46:53.932276" elapsed="0.069780"/>
+</kw>
+<arg>2-Cidades Selecionadas</arg>
+<status status="PASS" start="2026-07-10T14:46:53.931737" elapsed="0.070599"/>
+</kw>
+<kw name="Clicar no botao buscar voo" owner="home_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:54.003700" level="INFO">Clicking button 'css=.btn.btn-primary'.</msg>
+<arg>${btn_buscar_voos}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:54.003275" elapsed="0.352294"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:46:54.002727" elapsed="0.353218"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:54.357465" level="INFO">Verifying element 'css=.container h3' contains exact text 'Flights from Paris to Buenos Aires:'.</msg>
+<arg>${titulo_reserva}</arg>
+<arg>Flights from Paris to Buenos Aires:</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:46:54.356620" elapsed="0.093818"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:54.561830" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC001/3-Lista%20dos%20voos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC001/3-Lista%20dos%20voos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:46:54.451375" elapsed="0.110845"/>
+</kw>
+<arg>3-Lista dos voos</arg>
+<status status="PASS" start="2026-07-10T14:46:54.450824" elapsed="0.111728"/>
+</kw>
+<kw name="Escolher o voo" owner="reserve_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:54.564481" level="INFO">Clicking button 'css=input.btn.btn-small'.</msg>
+<arg>${btn_escolher_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:54.563907" elapsed="0.421045"/>
+</kw>
+<arg>43</arg>
+<arg>Virgin America</arg>
+<status status="PASS" start="2026-07-10T14:46:54.563032" elapsed="0.422245"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:54.986767" level="INFO">Verifying element 'css=.container h2' contains exact text 'Your flight from TLV to SFO has been reserved.'.</msg>
+<arg>${titulo_compra}</arg>
+<arg>Your flight from TLV to SFO has been reserved.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:46:54.985770" elapsed="0.128651"/>
+</kw>
+<kw name="Preencher nome" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:55.116654" level="INFO">Typing text 'Luiza' into text field 'id=inputName'.</msg>
+<arg>${txt_nome}</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:55.116010" elapsed="0.175917"/>
+</kw>
+<arg>${nome}</arg>
+<status status="PASS" start="2026-07-10T14:46:55.115031" elapsed="0.177134"/>
+</kw>
+<kw name="Preencher endereco" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:55.293461" level="INFO">Typing text 'Rua Ernesto, 345' into text field 'name=address'.</msg>
+<arg>${txt_endereco}</arg>
+<arg>${endereco}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:55.293007" elapsed="0.159232"/>
+</kw>
+<arg>${endereco}</arg>
+<status status="PASS" start="2026-07-10T14:46:55.292461" elapsed="0.159971"/>
+</kw>
+<kw name="Preencher cidade" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:55.453843" level="INFO">Typing text 'Fortaleza' into text field 'name=city'.</msg>
+<arg>${txt_cidade}</arg>
+<arg>${cidade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:55.453358" elapsed="0.136171"/>
+</kw>
+<arg>${cidade}</arg>
+<status status="PASS" start="2026-07-10T14:46:55.452750" elapsed="0.136995"/>
+</kw>
+<kw name="Preencher estado" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:55.591105" level="INFO">Typing text 'Ceara' into text field 'name=state'.</msg>
+<arg>${txt_estado}</arg>
+<arg>${estado}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:55.590587" elapsed="0.128384"/>
+</kw>
+<arg>${estado}</arg>
+<status status="PASS" start="2026-07-10T14:46:55.590050" elapsed="0.129243"/>
+</kw>
+<kw name="Preencher cep" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:55.721549" level="INFO">Typing text '60000-000' into text field 'name=zipCode'.</msg>
+<arg>${txt_cep}</arg>
+<arg>${cep}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:55.720750" elapsed="0.141164"/>
+</kw>
+<arg>${cep}</arg>
+<status status="PASS" start="2026-07-10T14:46:55.719826" elapsed="0.142521"/>
+</kw>
+<kw name="Selecionar tipo de cartao" owner="purchase_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:55.865064" level="INFO">Selecting options from selection list 'name=cardType' by label Visa.</msg>
+<arg>${select_tipo_cartao}</arg>
+<arg>${tipo_cartao}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:46:55.863994" elapsed="0.140122"/>
+</kw>
+<arg>${tipo_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:46:55.862934" elapsed="0.141487"/>
+</kw>
+<kw name="Preencher numero do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:56.006650" level="INFO">Typing text '4111111111111111' into text field 'name=creditCardNumber'.</msg>
+<arg>${txt_numero_cartao}</arg>
+<arg>${numero_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:56.005857" elapsed="0.175284"/>
+</kw>
+<arg>${numero_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:46:56.004923" elapsed="0.176561"/>
+</kw>
+<kw name="Preencher mes do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:56.184573" level="INFO">Typing text '11' into text field 'name=creditCardMonth'.</msg>
+<arg>${txt_mes}</arg>
+<arg>${mes}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:56.183039" elapsed="0.162571"/>
+</kw>
+<arg>${mes}</arg>
+<status status="PASS" start="2026-07-10T14:46:56.182024" elapsed="0.163833"/>
+</kw>
+<kw name="Preencher ano do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:56.347219" level="INFO">Typing text '2026' into text field 'name=creditCardYear'.</msg>
+<arg>${txt_ano}</arg>
+<arg>${ano}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:56.346725" elapsed="0.141838"/>
+</kw>
+<arg>${ano}</arg>
+<status status="PASS" start="2026-07-10T14:46:56.346157" elapsed="0.142745"/>
+</kw>
+<kw name="Preencher nome no cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:56.491238" level="INFO">Typing text 'Luiza Santos' into text field 'name=nameOnCard'.</msg>
+<arg>${txt_nome_cartao}</arg>
+<arg>${nome_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:56.490404" elapsed="0.178067"/>
+</kw>
+<arg>${nome_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:46:56.489408" elapsed="0.179397"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:56.808871" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC001/4-Dados%20preenchidos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC001/4-Dados%20preenchidos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:46:56.670212" elapsed="0.138925"/>
+</kw>
+<arg>4-Dados preenchidos</arg>
+<status status="PASS" start="2026-07-10T14:46:56.669321" elapsed="0.140095"/>
+</kw>
+<kw name="Clicar no botao comprar voo" owner="purchase_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:56.811128" level="INFO">Clicking button 'css=input.btn.btn-primary'.</msg>
+<arg>${btn_comprar_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:46:56.810526" elapsed="0.480766"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:46:56.809818" elapsed="0.481841"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:57.504346" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC001/5-Confirmacao%20da%20compra.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC001/5-Confirmacao%20da%20compra.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:46:57.294091" elapsed="0.210517"/>
+</kw>
+<arg>5-Confirmacao da compra</arg>
+<status status="PASS" start="2026-07-10T14:46:57.292495" elapsed="0.212461"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:46:57.506281" level="INFO">Verifying element 'css=h1' contains exact text 'Thank you for your purchase today!'.</msg>
+<arg>${titulo_confirmacao}</arg>
+<arg>Thank you for your purchase today!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:46:57.505408" elapsed="0.040457"/>
+</kw>
+<arg>Luiza</arg>
+<arg>Rua Ernesto, 345</arg>
+<arg>Fortaleza</arg>
+<arg>Ceara</arg>
+<arg>60000-000</arg>
+<arg>Visa</arg>
+<arg>4111111111111111</arg>
+<arg>11</arg>
+<arg>2026</arg>
+<arg>Luiza Santos</arg>
+<status status="PASS" start="2026-07-10T14:46:53.515457" elapsed="4.030829"/>
+</kw>
+<kw name="Fechar navegador" owner="base_page" type="TEARDOWN">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-10T14:46:58.050745" level="INFO">Slept 500 milliseconds.</msg>
+<arg>500ms</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-10T14:46:57.548796" elapsed="0.502162"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-10T14:46:58.051263" elapsed="2.830426"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:46:57.547738" elapsed="3.334167"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:46:51.108470" elapsed="9.773826"/>
+</test>
+<test id="s1-s1-t2" name="TC002" line="7">
+<kw name="Abrir navegador" owner="base_page" type="SETUP">
+<kw name="Register Keyword To Run On Failure" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:00.885115" level="INFO">Tirar Screenshot will be run on failure.</msg>
+<arg>Tirar Screenshot</arg>
+<doc>Sets the keyword to execute, when a SeleniumLibrary keyword fails.</doc>
+<status status="PASS" start="2026-07-10T14:47:00.884863" elapsed="0.000354"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:00.885877" level="INFO">Opening browser 'Chrome' to base url 'https://www.blazedemo.com/'.</msg>
+<arg>url=${url}</arg>
+<arg>browser=${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-10T14:47:00.885473" elapsed="2.702388"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.588412" elapsed="0.036389"/>
+</kw>
+<kw name="Set Browser Implicit Wait" owner="SeleniumLibrary">
+<arg>10000ms</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.625216" elapsed="0.002597"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.brand</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.628647" elapsed="0.045719"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:00.884387" elapsed="2.790220"/>
+</kw>
+<kw name="Preencher dados">
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:03.767243" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC002/1-Home.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC002/1-Home.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.676826" elapsed="0.090629"/>
+</kw>
+<arg>1-Home</arg>
+<status status="PASS" start="2026-07-10T14:47:03.676309" elapsed="0.091365"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:03.769530" level="INFO">Verifying element 'css=.container h1' contains exact text 'Welcome to the Simple Travel Agency!'.</msg>
+<arg>${titulo_home}</arg>
+<arg>Welcome to the Simple Travel Agency!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.768184" elapsed="0.040001"/>
+</kw>
+<kw name="Selecionar cidade de partida" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:03.809669" level="INFO">Selecting options from selection list 'name=fromPort' by label Paris.</msg>
+<arg>${select_cidade_partida}</arg>
+<arg>${cidade_partida}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.809207" elapsed="0.123606"/>
+</kw>
+<arg>Paris</arg>
+<status status="PASS" start="2026-07-10T14:47:03.808631" elapsed="0.124397"/>
+</kw>
+<kw name="Selecionar cidade de destino" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:03.934357" level="INFO">Selecting options from selection list 'name=toPort' by label Buenos Aires.</msg>
+<arg>${select_cidade_destino}</arg>
+<arg>${cidade_destino}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:03.933881" elapsed="0.089420"/>
+</kw>
+<arg>Buenos Aires</arg>
+<status status="PASS" start="2026-07-10T14:47:03.933338" elapsed="0.090175"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:04.091373" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC002/2-Cidades%20Selecionadas.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC002/2-Cidades%20Selecionadas.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:04.024341" elapsed="0.067264"/>
+</kw>
+<arg>2-Cidades Selecionadas</arg>
+<status status="PASS" start="2026-07-10T14:47:04.023829" elapsed="0.067962"/>
+</kw>
+<kw name="Clicar no botao buscar voo" owner="home_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:04.093113" level="INFO">Clicking button 'css=.btn.btn-primary'.</msg>
+<arg>${btn_buscar_voos}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:04.092705" elapsed="0.387532"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:04.092228" elapsed="0.388359"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:04.481938" level="INFO">Verifying element 'css=.container h3' contains exact text 'Flights from Paris to Buenos Aires:'.</msg>
+<arg>${titulo_reserva}</arg>
+<arg>Flights from Paris to Buenos Aires:</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:04.481062" elapsed="0.091180"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:04.675830" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC002/3-Lista%20dos%20voos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC002/3-Lista%20dos%20voos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:04.573162" elapsed="0.103038"/>
+</kw>
+<arg>3-Lista dos voos</arg>
+<status status="PASS" start="2026-07-10T14:47:04.572612" elapsed="0.103872"/>
+</kw>
+<kw name="Escolher o voo" owner="reserve_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:04.678458" level="INFO">Clicking button 'css=input.btn.btn-small'.</msg>
+<arg>${btn_escolher_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:04.677769" elapsed="0.411098"/>
+</kw>
+<arg>43</arg>
+<arg>Virgin America</arg>
+<status status="PASS" start="2026-07-10T14:47:04.676931" elapsed="0.412240"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.090856" level="INFO">Verifying element 'css=.container h2' contains exact text 'Your flight from TLV to SFO has been reserved.'.</msg>
+<arg>${titulo_compra}</arg>
+<arg>Your flight from TLV to SFO has been reserved.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.089753" elapsed="0.085829"/>
+</kw>
+<kw name="Preencher nome" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.177337" level="INFO">Typing text 'Paula' into text field 'id=inputName'.</msg>
+<arg>${txt_nome}</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.176702" elapsed="0.158693"/>
+</kw>
+<arg>${nome}</arg>
+<status status="PASS" start="2026-07-10T14:47:05.176067" elapsed="0.159522"/>
+</kw>
+<kw name="Preencher endereco" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.336902" level="INFO">Typing text 'Rua Brasil, 123' into text field 'name=address'.</msg>
+<arg>${txt_endereco}</arg>
+<arg>${endereco}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.336434" elapsed="0.170277"/>
+</kw>
+<arg>${endereco}</arg>
+<status status="PASS" start="2026-07-10T14:47:05.335903" elapsed="0.171125"/>
+</kw>
+<kw name="Preencher cidade" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.509311" level="INFO">Typing text 'Sao Paulo' into text field 'name=city'.</msg>
+<arg>${txt_cidade}</arg>
+<arg>${cidade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.508484" elapsed="0.150818"/>
+</kw>
+<arg>${cidade}</arg>
+<status status="PASS" start="2026-07-10T14:47:05.507533" elapsed="0.151969"/>
+</kw>
+<kw name="Preencher estado" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.660923" level="INFO">Typing text 'Sao Paulo' into text field 'name=state'.</msg>
+<arg>${txt_estado}</arg>
+<arg>${estado}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.660362" elapsed="0.143499"/>
+</kw>
+<arg>${estado}</arg>
+<status status="PASS" start="2026-07-10T14:47:05.659815" elapsed="0.144382"/>
+</kw>
+<kw name="Preencher cep" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.806460" level="INFO">Typing text '04567-890' into text field 'name=zipCode'.</msg>
+<arg>${txt_cep}</arg>
+<arg>${cep}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.805666" elapsed="0.149581"/>
+</kw>
+<arg>${cep}</arg>
+<status status="PASS" start="2026-07-10T14:47:05.804725" elapsed="0.150822"/>
+</kw>
+<kw name="Selecionar tipo de cartao" owner="purchase_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:05.957877" level="INFO">Selecting options from selection list 'name=cardType' by label Diner's Club.</msg>
+<arg>${select_tipo_cartao}</arg>
+<arg>${tipo_cartao}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:05.957119" elapsed="0.159239"/>
+</kw>
+<arg>${tipo_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:47:05.956069" elapsed="0.160503"/>
+</kw>
+<kw name="Preencher numero do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:06.117947" level="INFO">Typing text '5555555555554444' into text field 'name=creditCardNumber'.</msg>
+<arg>${txt_numero_cartao}</arg>
+<arg>${numero_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:06.117459" elapsed="0.152614"/>
+</kw>
+<arg>${numero_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:47:06.116899" elapsed="0.153365"/>
+</kw>
+<kw name="Preencher mes do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:06.271677" level="INFO">Typing text '08' into text field 'name=creditCardMonth'.</msg>
+<arg>${txt_mes}</arg>
+<arg>${mes}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:06.271174" elapsed="0.136344"/>
+</kw>
+<arg>${mes}</arg>
+<status status="PASS" start="2026-07-10T14:47:06.270571" elapsed="0.137180"/>
+</kw>
+<kw name="Preencher ano do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:06.409201" level="INFO">Typing text '2027' into text field 'name=creditCardYear'.</msg>
+<arg>${txt_ano}</arg>
+<arg>${ano}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:06.408686" elapsed="0.142226"/>
+</kw>
+<arg>${ano}</arg>
+<status status="PASS" start="2026-07-10T14:47:06.408090" elapsed="0.143868"/>
+</kw>
+<kw name="Preencher nome no cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:06.554240" level="INFO">Typing text 'Paula Pereira' into text field 'name=nameOnCard'.</msg>
+<arg>${txt_nome_cartao}</arg>
+<arg>${nome_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:06.553492" elapsed="0.155308"/>
+</kw>
+<arg>${nome_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:47:06.552585" elapsed="0.156640"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:06.822510" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC002/4-Dados%20preenchidos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC002/4-Dados%20preenchidos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:06.710807" elapsed="0.111967"/>
+</kw>
+<arg>4-Dados preenchidos</arg>
+<status status="PASS" start="2026-07-10T14:47:06.709885" elapsed="0.113139"/>
+</kw>
+<kw name="Clicar no botao comprar voo" owner="purchase_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:06.824412" level="INFO">Clicking button 'css=input.btn.btn-primary'.</msg>
+<arg>${btn_comprar_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:06.824011" elapsed="0.400044"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:06.823440" elapsed="0.402429"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:07.410576" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC002/5-Confirmacao%20da%20compra.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC002/5-Confirmacao%20da%20compra.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:07.228719" elapsed="0.182121"/>
+</kw>
+<arg>5-Confirmacao da compra</arg>
+<status status="PASS" start="2026-07-10T14:47:07.227292" elapsed="0.183839"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:07.412175" level="INFO">Verifying element 'css=h1' contains exact text 'Thank you for your purchase today!'.</msg>
+<arg>${titulo_confirmacao}</arg>
+<arg>Thank you for your purchase today!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:07.411556" elapsed="0.031999"/>
+</kw>
+<arg>Paula</arg>
+<arg>Rua Brasil, 123</arg>
+<arg>Sao Paulo</arg>
+<arg>Sao Paulo</arg>
+<arg>04567-890</arg>
+<arg>Diner's Club</arg>
+<arg>5555555555554444</arg>
+<arg>08</arg>
+<arg>2027</arg>
+<arg>Paula Pereira</arg>
+<status status="PASS" start="2026-07-10T14:47:03.675432" elapsed="3.768320"/>
+</kw>
+<kw name="Fechar navegador" owner="base_page" type="TEARDOWN">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-10T14:47:07.946427" level="INFO">Slept 500 milliseconds.</msg>
+<arg>500ms</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-10T14:47:07.445464" elapsed="0.501164"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-10T14:47:07.946922" elapsed="2.971019"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:07.444793" elapsed="3.473454"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:00.883496" elapsed="10.035159"/>
+</test>
+<test id="s1-s1-t3" name="TC003" line="8">
+<kw name="Abrir navegador" owner="base_page" type="SETUP">
+<kw name="Register Keyword To Run On Failure" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:10.921529" level="INFO">Tirar Screenshot will be run on failure.</msg>
+<arg>Tirar Screenshot</arg>
+<doc>Sets the keyword to execute, when a SeleniumLibrary keyword fails.</doc>
+<status status="PASS" start="2026-07-10T14:47:10.921257" elapsed="0.000390"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:10.922339" level="INFO">Opening browser 'Chrome' to base url 'https://www.blazedemo.com/'.</msg>
+<arg>url=${url}</arg>
+<arg>browser=${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-10T14:47:10.921916" elapsed="1.641620"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-10T14:47:12.564184" elapsed="0.347443"/>
+</kw>
+<kw name="Set Browser Implicit Wait" owner="SeleniumLibrary">
+<arg>10000ms</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-07-10T14:47:12.912297" elapsed="0.003599"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.brand</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T14:47:12.916386" elapsed="0.042337"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:10.920764" elapsed="2.038178"/>
+</kw>
+<kw name="Preencher dados">
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.070746" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC003/1-Home.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC003/1-Home.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:12.961478" elapsed="0.109535"/>
+</kw>
+<arg>1-Home</arg>
+<status status="PASS" start="2026-07-10T14:47:12.960747" elapsed="0.110563"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.072655" level="INFO">Verifying element 'css=.container h1' contains exact text 'Welcome to the Simple Travel Agency!'.</msg>
+<arg>${titulo_home}</arg>
+<arg>Welcome to the Simple Travel Agency!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.071799" elapsed="0.043770"/>
+</kw>
+<kw name="Selecionar cidade de partida" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.117919" level="INFO">Selecting options from selection list 'name=fromPort' by label Paris.</msg>
+<arg>${select_cidade_partida}</arg>
+<arg>${cidade_partida}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.117019" elapsed="0.134740"/>
+</kw>
+<arg>Paris</arg>
+<status status="PASS" start="2026-07-10T14:47:13.116193" elapsed="0.135755"/>
+</kw>
+<kw name="Selecionar cidade de destino" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.253206" level="INFO">Selecting options from selection list 'name=toPort' by label Buenos Aires.</msg>
+<arg>${select_cidade_destino}</arg>
+<arg>${cidade_destino}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.252745" elapsed="0.088375"/>
+</kw>
+<arg>Buenos Aires</arg>
+<status status="PASS" start="2026-07-10T14:47:13.252266" elapsed="0.089065"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.405770" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC003/2-Cidades%20Selecionadas.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC003/2-Cidades%20Selecionadas.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.342236" elapsed="0.063771"/>
+</kw>
+<arg>2-Cidades Selecionadas</arg>
+<status status="PASS" start="2026-07-10T14:47:13.341647" elapsed="0.064610"/>
+</kw>
+<kw name="Clicar no botao buscar voo" owner="home_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.407604" level="INFO">Clicking button 'css=.btn.btn-primary'.</msg>
+<arg>${btn_buscar_voos}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.407203" elapsed="0.377096"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:13.406713" elapsed="0.377932"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.786013" level="INFO">Verifying element 'css=.container h3' contains exact text 'Flights from Paris to Buenos Aires:'.</msg>
+<arg>${titulo_reserva}</arg>
+<arg>Flights from Paris to Buenos Aires:</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.785092" elapsed="0.087100"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.966118" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC003/3-Lista%20dos%20voos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC003/3-Lista%20dos%20voos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.873125" elapsed="0.093341"/>
+</kw>
+<arg>3-Lista dos voos</arg>
+<status status="PASS" start="2026-07-10T14:47:13.872593" elapsed="0.094299"/>
+</kw>
+<kw name="Escolher o voo" owner="reserve_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:13.968869" level="INFO">Clicking button 'css=input.btn.btn-small'.</msg>
+<arg>${btn_escolher_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:13.968279" elapsed="0.149061"/>
+</kw>
+<arg>43</arg>
+<arg>Virgin America</arg>
+<status status="PASS" start="2026-07-10T14:47:13.967580" elapsed="0.149976"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:14.118406" level="INFO">Verifying element 'css=.container h2' contains exact text 'Your flight from TLV to SFO has been reserved.'.</msg>
+<arg>${titulo_compra}</arg>
+<arg>Your flight from TLV to SFO has been reserved.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:14.117854" elapsed="0.413202"/>
+</kw>
+<kw name="Preencher nome" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:14.533522" level="INFO">Typing text 'Maria' into text field 'id=inputName'.</msg>
+<arg>${txt_nome}</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:14.532649" elapsed="0.181899"/>
+</kw>
+<arg>${nome}</arg>
+<status status="PASS" start="2026-07-10T14:47:14.531682" elapsed="0.183139"/>
+</kw>
+<kw name="Preencher endereco" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:14.716835" level="INFO">Typing text 'Av Brasil, 1000' into text field 'name=address'.</msg>
+<arg>${txt_endereco}</arg>
+<arg>${endereco}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:14.716099" elapsed="0.163825"/>
+</kw>
+<arg>${endereco}</arg>
+<status status="PASS" start="2026-07-10T14:47:14.715254" elapsed="0.164988"/>
+</kw>
+<kw name="Preencher cidade" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:14.883625" level="INFO">Typing text 'Rio de Janeiro' into text field 'name=city'.</msg>
+<arg>${txt_cidade}</arg>
+<arg>${cidade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:14.882729" elapsed="0.161884"/>
+</kw>
+<arg>${cidade}</arg>
+<status status="PASS" start="2026-07-10T14:47:14.881509" elapsed="0.163402"/>
+</kw>
+<kw name="Preencher estado" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.046569" level="INFO">Typing text 'Rio de Janeiro' into text field 'name=state'.</msg>
+<arg>${txt_estado}</arg>
+<arg>${estado}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.045909" elapsed="0.167216"/>
+</kw>
+<arg>${estado}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.045327" elapsed="0.168218"/>
+</kw>
+<kw name="Preencher cep" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.216075" level="INFO">Typing text '22000-000' into text field 'name=zipCode'.</msg>
+<arg>${txt_cep}</arg>
+<arg>${cep}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.215113" elapsed="0.148825"/>
+</kw>
+<arg>${cep}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.214085" elapsed="0.150201"/>
+</kw>
+<kw name="Selecionar tipo de cartao" owner="purchase_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.368063" level="INFO">Selecting options from selection list 'name=cardType' by label American Express.</msg>
+<arg>${select_tipo_cartao}</arg>
+<arg>${tipo_cartao}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.367145" elapsed="0.172016"/>
+</kw>
+<arg>${tipo_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.366154" elapsed="0.173344"/>
+</kw>
+<kw name="Preencher numero do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.541992" level="INFO">Typing text '378282246310005' into text field 'name=creditCardNumber'.</msg>
+<arg>${txt_numero_cartao}</arg>
+<arg>${numero_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.541216" elapsed="0.152838"/>
+</kw>
+<arg>${numero_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.540190" elapsed="0.154116"/>
+</kw>
+<kw name="Preencher mes do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.696805" level="INFO">Typing text '12' into text field 'name=creditCardMonth'.</msg>
+<arg>${txt_mes}</arg>
+<arg>${mes}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.695936" elapsed="0.134670"/>
+</kw>
+<arg>${mes}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.694738" elapsed="0.136105"/>
+</kw>
+<kw name="Preencher ano do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.834402" level="INFO">Typing text '2028' into text field 'name=creditCardYear'.</msg>
+<arg>${txt_ano}</arg>
+<arg>${ano}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.833429" elapsed="0.149036"/>
+</kw>
+<arg>${ano}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.831657" elapsed="0.151019"/>
+</kw>
+<kw name="Preencher nome no cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:15.984141" level="INFO">Typing text 'Maria Oliveira' into text field 'name=nameOnCard'.</msg>
+<arg>${txt_nome_cartao}</arg>
+<arg>${nome_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:15.983657" elapsed="0.160215"/>
+</kw>
+<arg>${nome_cartao}</arg>
+<status status="PASS" start="2026-07-10T14:47:15.983017" elapsed="0.161682"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:16.260506" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC003/4-Dados%20preenchidos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC003/4-Dados%20preenchidos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:16.146672" elapsed="0.114075"/>
+</kw>
+<arg>4-Dados preenchidos</arg>
+<status status="PASS" start="2026-07-10T14:47:16.145386" elapsed="0.115634"/>
+</kw>
+<kw name="Clicar no botao comprar voo" owner="purchase_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:16.262402" level="INFO">Clicking button 'css=input.btn.btn-primary'.</msg>
+<arg>${btn_comprar_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:16.262010" elapsed="0.432818"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:16.261497" elapsed="0.433720"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:16.910699" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/TC003/5-Confirmacao%20da%20compra.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/TC003/5-Confirmacao%20da%20compra.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:16.698073" elapsed="0.212924"/>
+</kw>
+<arg>5-Confirmacao da compra</arg>
+<status status="PASS" start="2026-07-10T14:47:16.696499" elapsed="0.214847"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:16.912707" level="INFO">Verifying element 'css=h1' contains exact text 'Thank you for your purchase today!'.</msg>
+<arg>${titulo_confirmacao}</arg>
+<arg>Thank you for your purchase today!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:16.911845" elapsed="0.031513"/>
+</kw>
+<arg>Maria</arg>
+<arg>Av Brasil, 1000</arg>
+<arg>Rio de Janeiro</arg>
+<arg>Rio de Janeiro</arg>
+<arg>22000-000</arg>
+<arg>American Express</arg>
+<arg>378282246310005</arg>
+<arg>12</arg>
+<arg>2028</arg>
+<arg>Maria Oliveira</arg>
+<status status="PASS" start="2026-07-10T14:47:12.959829" elapsed="3.983723"/>
+</kw>
+<kw name="Fechar navegador" owner="base_page" type="TEARDOWN">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-10T14:47:17.446117" level="INFO">Slept 500 milliseconds.</msg>
+<arg>500ms</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-10T14:47:16.944915" elapsed="0.501386"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-10T14:47:17.446588" elapsed="2.774372"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:16.944381" elapsed="3.276857"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:10.919806" elapsed="9.301776"/>
+</test>
+<status status="PASS" start="2026-07-10T14:46:51.088737" elapsed="29.134425"/>
+</suite>
+<suite id="s1-s2" name="Comprar Passagem Po" source="D:\Andrea\iCloudDrive\Documents\Andrea\Formação em Teste de Software\Iterasys\RobotBlazedemo140\tests\web\po\comprar_passagem_po.robot">
+<test id="s1-s2-t1" name="Comprar passagem" line="5">
+<kw name="Abrir navegador" owner="base_page" type="SETUP">
+<kw name="Register Keyword To Run On Failure" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:20.239302" level="INFO">Tirar Screenshot will be run on failure.</msg>
+<arg>Tirar Screenshot</arg>
+<doc>Sets the keyword to execute, when a SeleniumLibrary keyword fails.</doc>
+<status status="PASS" start="2026-07-10T14:47:20.238913" elapsed="0.000586"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:20.240471" level="INFO">Opening browser 'Chrome' to base url 'https://www.blazedemo.com/'.</msg>
+<arg>url=${url}</arg>
+<arg>browser=${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-10T14:47:20.239873" elapsed="1.982950"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.223500" elapsed="0.066970"/>
+</kw>
+<kw name="Set Browser Implicit Wait" owner="SeleniumLibrary">
+<arg>10000ms</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.290929" elapsed="0.002476"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.brand</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.293891" elapsed="0.051499"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:20.238116" elapsed="2.107614"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:22.463820" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/1-Home.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/1-Home.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.347502" elapsed="0.116590"/>
+</kw>
+<arg>1-Home</arg>
+<status status="PASS" start="2026-07-10T14:47:22.346575" elapsed="0.117820"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:22.467124" level="INFO">Verifying element 'css=.container h1' contains exact text 'Welcome to the Simple Travel Agency!'.</msg>
+<arg>${titulo_home}</arg>
+<arg>Welcome to the Simple Travel Agency!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.466076" elapsed="0.061458"/>
+</kw>
+<kw name="Selecionar cidade de partida" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:22.530212" level="INFO">Selecting options from selection list 'name=fromPort' by label Paris.</msg>
+<arg>${select_cidade_partida}</arg>
+<arg>${cidade_partida}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.529332" elapsed="0.125840"/>
+</kw>
+<arg>Paris</arg>
+<status status="PASS" start="2026-07-10T14:47:22.528441" elapsed="0.126926"/>
+</kw>
+<kw name="Selecionar cidade de destino" owner="home_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:22.657013" level="INFO">Selecting options from selection list 'name=toPort' by label Buenos Aires.</msg>
+<arg>${select_cidade_destino}</arg>
+<arg>${cidade_destino}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.656531" elapsed="0.099490"/>
+</kw>
+<arg>Buenos Aires</arg>
+<status status="PASS" start="2026-07-10T14:47:22.655982" elapsed="0.100234"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:22.833179" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/2-Cidades%20Selecionadas.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/2-Cidades%20Selecionadas.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.757467" elapsed="0.075896"/>
+</kw>
+<arg>2-Cidades Selecionadas</arg>
+<status status="PASS" start="2026-07-10T14:47:22.756869" elapsed="0.076662"/>
+</kw>
+<kw name="Clicar no botao buscar voo" owner="home_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:22.835122" level="INFO">Clicking button 'css=.btn.btn-primary'.</msg>
+<arg>${btn_buscar_voos}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:22.834719" elapsed="0.391605"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:22.834191" elapsed="0.392417"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:23.229854" level="INFO">Verifying element 'css=.container h3' contains exact text 'Flights from Paris to Buenos Aires:'.</msg>
+<arg>${titulo_reserva}</arg>
+<arg>Flights from Paris to Buenos Aires:</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:23.227576" elapsed="0.093399"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:23.420500" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/3-Lista%20dos%20voos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/3-Lista%20dos%20voos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:23.322193" elapsed="0.098561"/>
+</kw>
+<arg>3-Lista dos voos</arg>
+<status status="PASS" start="2026-07-10T14:47:23.321663" elapsed="0.099334"/>
+</kw>
+<kw name="Escolher o voo" owner="reserve_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:23.423312" level="INFO">Clicking button 'css=input.btn.btn-small'.</msg>
+<arg>${btn_escolher_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:23.422926" elapsed="0.140588"/>
+</kw>
+<arg>43</arg>
+<arg>Virgin America</arg>
+<status status="PASS" start="2026-07-10T14:47:23.422380" elapsed="0.141461"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:23.564928" level="INFO">Verifying element 'css=.container h2' contains exact text 'Your flight from TLV to SFO has been reserved.'.</msg>
+<arg>${titulo_compra}</arg>
+<arg>Your flight from TLV to SFO has been reserved.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:23.564362" elapsed="0.378881"/>
+</kw>
+<kw name="Preencher nome" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:23.945304" level="INFO">Typing text 'Rafaela' into text field 'id=inputName'.</msg>
+<arg>${txt_nome}</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:23.944723" elapsed="0.173620"/>
+</kw>
+<arg>Rafaela</arg>
+<status status="PASS" start="2026-07-10T14:47:23.944072" elapsed="0.174578"/>
+</kw>
+<kw name="Preencher endereco" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:24.121134" level="INFO">Typing text 'Rua Ibirapuera, 123' into text field 'name=address'.</msg>
+<arg>${txt_endereco}</arg>
+<arg>${endereco}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:24.120109" elapsed="0.180131"/>
+</kw>
+<arg>Rua Ibirapuera, 123</arg>
+<status status="PASS" start="2026-07-10T14:47:24.119319" elapsed="0.182157"/>
+</kw>
+<kw name="Preencher cidade" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:24.304541" level="INFO">Typing text 'Fortaleza' into text field 'name=city'.</msg>
+<arg>${txt_cidade}</arg>
+<arg>${cidade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:24.303881" elapsed="0.160170"/>
+</kw>
+<arg>Fortaleza</arg>
+<status status="PASS" start="2026-07-10T14:47:24.302762" elapsed="0.161573"/>
+</kw>
+<kw name="Preencher estado" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:24.466812" level="INFO">Typing text 'Ceara' into text field 'name=state'.</msg>
+<arg>${txt_estado}</arg>
+<arg>${estado}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:24.465963" elapsed="0.150282"/>
+</kw>
+<arg>Ceara</arg>
+<status status="PASS" start="2026-07-10T14:47:24.465068" elapsed="0.151391"/>
+</kw>
+<kw name="Preencher cep" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:24.618944" level="INFO">Typing text '12345' into text field 'name=zipCode'.</msg>
+<arg>${txt_cep}</arg>
+<arg>${cep}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:24.618107" elapsed="0.162563"/>
+</kw>
+<arg>12345</arg>
+<status status="PASS" start="2026-07-10T14:47:24.617203" elapsed="0.163870"/>
+</kw>
+<kw name="Selecionar tipo de cartao" owner="purchase_page">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:24.783896" level="INFO">Selecting options from selection list 'name=cardType' by label Visa.</msg>
+<arg>${select_tipo_cartao}</arg>
+<arg>${tipo_cartao}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-07-10T14:47:24.782793" elapsed="0.119799"/>
+</kw>
+<arg>Visa</arg>
+<status status="PASS" start="2026-07-10T14:47:24.781914" elapsed="0.120900"/>
+</kw>
+<kw name="Preencher numero do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:24.904863" level="INFO">Typing text '2563737' into text field 'name=creditCardNumber'.</msg>
+<arg>${txt_numero_cartao}</arg>
+<arg>${numero_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:24.904177" elapsed="0.141601"/>
+</kw>
+<arg>2563737</arg>
+<status status="PASS" start="2026-07-10T14:47:24.903664" elapsed="0.142453"/>
+</kw>
+<kw name="Preencher mes do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:25.049700" level="INFO">Typing text '11' into text field 'name=creditCardMonth'.</msg>
+<arg>${txt_mes}</arg>
+<arg>${mes}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:25.048812" elapsed="0.157260"/>
+</kw>
+<arg>11</arg>
+<status status="PASS" start="2026-07-10T14:47:25.047738" elapsed="0.158665"/>
+</kw>
+<kw name="Preencher ano do cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:25.209260" level="INFO">Typing text '2026' into text field 'name=creditCardYear'.</msg>
+<arg>${txt_ano}</arg>
+<arg>${ano}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:25.208216" elapsed="0.158214"/>
+</kw>
+<arg>2026</arg>
+<status status="PASS" start="2026-07-10T14:47:25.207328" elapsed="0.159399"/>
+</kw>
+<kw name="Preencher nome no cartao" owner="purchase_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:25.368663" level="INFO">Typing text 'Rafaela Pereira' into text field 'name=nameOnCard'.</msg>
+<arg>${txt_nome_cartao}</arg>
+<arg>${nome_cartao}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:25.368120" elapsed="0.180314"/>
+</kw>
+<arg>Rafaela Pereira</arg>
+<status status="PASS" start="2026-07-10T14:47:25.367556" elapsed="0.181216"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:25.660973" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/4-Dados%20preenchidos.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/4-Dados%20preenchidos.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:25.551898" elapsed="0.109303"/>
+</kw>
+<arg>4-Dados preenchidos</arg>
+<status status="PASS" start="2026-07-10T14:47:25.551029" elapsed="0.110498"/>
+</kw>
+<kw name="Clicar no botao comprar voo" owner="purchase_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:25.663129" level="INFO">Clicking button 'css=input.btn.btn-primary'.</msg>
+<arg>${btn_comprar_voo}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T14:47:25.662700" elapsed="0.454254"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:25.662184" elapsed="0.455089"/>
+</kw>
+<kw name="Tirar Screenshot" owner="base_page">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:26.333725" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/5-Confirmacao%20da%20compra.jpg"&gt;&lt;img src="screenshots/blazedemo/2026.07.10_14.46.51/Comprar%20passagem/5-Confirmacao%20da%20compra.jpg" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>screenshots/blazedemo/${date}/${TEST_NAME}/${screenshot_name}.jpg</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T14:47:26.122475" elapsed="0.211489"/>
+</kw>
+<arg>5-Confirmacao da compra</arg>
+<status status="PASS" start="2026-07-10T14:47:26.121318" elapsed="0.212942"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-07-10T14:47:26.335525" level="INFO">Verifying element 'css=h1' contains exact text 'Thank you for your purchase today!'.</msg>
+<arg>${titulo_confirmacao}</arg>
+<arg>Thank you for your purchase today!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-07-10T14:47:26.334933" elapsed="0.030759"/>
+</kw>
+<kw name="Fechar navegador" owner="base_page" type="TEARDOWN">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-10T14:47:26.868311" level="INFO">Slept 500 milliseconds.</msg>
+<arg>500ms</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-10T14:47:26.367176" elapsed="0.501343"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-10T14:47:26.868825" elapsed="2.782192"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:26.366692" elapsed="3.284513"/>
+</kw>
+<status status="PASS" start="2026-07-10T14:47:20.236451" elapsed="9.415088"/>
+</test>
+<status status="PASS" start="2026-07-10T14:47:20.224783" elapsed="9.427915"/>
+</suite>
+<status status="PASS" start="2026-07-10T14:46:50.395980" elapsed="39.258382"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Po" id="s1" pass="4" fail="0" skip="0">Po</stat>
+<stat name="Ddt" id="s1-s1" pass="3" fail="0" skip="0">Po.Ddt</stat>
+<stat name="Comprar Passagem Po" id="s1-s2" pass="1" fail="0" skip="0">Po.Comprar Passagem Po</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

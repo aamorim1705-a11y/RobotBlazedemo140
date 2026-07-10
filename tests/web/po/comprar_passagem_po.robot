@@ -11,7 +11,7 @@ Comprar passagem
     Clicar no botao buscar voo
     Element Text Should Be    ${titulo_reserva}    Flights from Paris to Buenos Aires:
     Tirar Screenshot    3-Lista dos voos
-    Escolher o voo
+    Escolher o voo    43    Virgin America
     Element Text Should Be    ${titulo_compra}    Your flight from TLV to SFO has been reserved.
     Preencher nome    Rafaela
     Preencher endereco    Rua Ibirapuera, 123
